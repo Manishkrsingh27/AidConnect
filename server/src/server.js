@@ -21,12 +21,15 @@ const app = express();
 const server = http.createServer(app);
 const allowedLocalOrigins = new Set([
   process.env.CLIENT_URL || "http://localhost:5173",
+  process.env.DEPLOYED_CLIENT_URL,
+  process.env.ADDITIONAL_ALLOWED_ORIGINS,
   "http://localhost:5173",
   "http://localhost:5174",
   "http://127.0.0.1:5173",
   "http://127.0.0.1:5174",
-  "https://aid-connect-tau.vercel.app"
-]);
+  "https://aid-connect-tau.vercel.app",
+  "https://aid-connect-qcq79b33r-manishkrsingh27s-projects.vercel.app"
+].filter(Boolean));
 
 function isAllowedOrigin(origin) {
   if (!origin) return true;
