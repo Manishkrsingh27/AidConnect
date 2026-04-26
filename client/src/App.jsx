@@ -90,33 +90,46 @@ function Navbar({ currentUser, onLogin, onSignup, onLogout }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-900/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-800/70 bg-slate-950/95 shadow-sm backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
         <Logo />
-        <div className="hidden items-center gap-10 text-[15px] font-semibold text-slate-600 dark:text-slate-300 md:flex">
+        <div className="hidden items-center gap-8 text-sm font-semibold tracking-wide text-slate-300 md:flex">
           {navItems.map((item) => (
-            <a key={item} href={`#${sectionId(item)}`} className="relative py-2 transition hover:text-blue-600 dark:hover:text-blue-400 first:text-blue-700 dark:first:text-blue-500">
+            <a
+              key={item}
+              href={`#${sectionId(item)}`}
+              className="rounded-full px-3 py-2 transition-colors duration-200 hover:bg-slate-800 hover:text-white"
+            >
               {item}
             </a>
           ))}
         </div>
-        <div className="hidden items-center gap-4 sm:flex">
+        <div className="hidden items-center gap-3 sm:flex">
           <ThemeToggle />
           {currentUser ? (
             <>
-              <span className="rounded-md bg-emerald-50 dark:bg-emerald-900/30 px-4 py-3 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="rounded-full bg-slate-800/80 px-4 py-2 text-sm font-semibold text-slate-200 ring-1 ring-slate-700">
                 {currentUser.name} ({currentUser.role})
               </span>
-              <button onClick={onLogout} className="h-11 rounded-md border border-slate-200 dark:border-slate-600 px-5 font-bold text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-700">
+              <button
+                onClick={onLogout}
+                className="h-11 rounded-full border border-slate-700 bg-slate-900 px-5 font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+              >
                 Logout
               </button>
             </>
           ) : (
             <>
-              <button onClick={onLogin} className="h-11 rounded-md border border-blue-500 px-8 font-bold text-blue-600 dark:text-blue-400 transition hover:bg-blue-50 dark:hover:bg-blue-900/30">
+              <button
+                onClick={onLogin}
+                className="h-11 rounded-full border border-slate-700 bg-slate-900 px-6 font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+              >
                 Login
               </button>
-              <button onClick={onSignup} className="h-11 rounded-md bg-blue-600 px-8 font-bold text-white shadow-[0_16px_30px_rgba(37,99,235,0.24)] transition hover:bg-blue-700">
+              <button
+                onClick={onSignup}
+                className="h-11 rounded-full bg-blue-600 px-6 font-semibold text-white shadow-[0_12px_30px_rgba(37,99,235,0.24)] transition hover:bg-blue-500"
+              >
                 Sign Up
               </button>
             </>
@@ -124,27 +137,49 @@ function Navbar({ currentUser, onLogin, onSignup, onLogout }) {
         </div>
         <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
-          <button onClick={() => setIsMenuOpen((value) => !value)} className="grid h-11 w-11 place-items-center rounded-md border border-slate-200 dark:border-slate-600 dark:bg-slate-800" aria-label="Open menu">
-            <Menu size={22} className="dark:text-slate-300" />
+          <button
+            onClick={() => setIsMenuOpen((value) => !value)}
+            className="grid h-11 w-11 place-items-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
           </button>
         </div>
       </nav>
       {isMenuOpen && (
-        <div className="border-t border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-3 font-semibold text-slate-700 dark:text-slate-300">
+        <div className="border-t border-slate-800/70 bg-slate-950/95 px-5 py-4 md:hidden">
+          <div className="flex flex-col gap-2 font-semibold text-slate-300">
             {navItems.map((item) => (
-              <a key={item} href={`#${sectionId(item)}`} onClick={() => setIsMenuOpen(false)} className="rounded-md px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400">
+              <a
+                key={item}
+                href={`#${sectionId(item)}`}
+                onClick={() => setIsMenuOpen(false)}
+                className="rounded-2xl px-4 py-3 transition hover:bg-slate-800 hover:text-white"
+              >
                 {item}
               </a>
             ))}
             {!currentUser && (
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <button onClick={onLogin} className="h-11 rounded-md border border-blue-500 font-bold text-blue-600 dark:text-blue-400">Login</button>
-                <button onClick={onSignup} className="h-11 rounded-md bg-blue-600 font-bold text-white">Sign Up</button>
+                <button
+                  onClick={onLogin}
+                  className="h-11 rounded-full border border-slate-700 bg-slate-900 font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+                >
+                  Login
+                </button>
+                <button
+                  onClick={onSignup}
+                  className="h-11 rounded-full bg-blue-600 font-semibold text-white transition hover:bg-blue-500"
+                >
+                  Sign Up
+                </button>
               </div>
             )}
             {currentUser && (
-              <button onClick={onLogout} className="h-11 rounded-md border border-slate-200 dark:border-slate-600 font-bold text-slate-600 dark:text-slate-300">
+              <button
+                onClick={onLogout}
+                className="h-11 rounded-full border border-slate-700 bg-slate-900 font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+              >
                 Logout
               </button>
             )}

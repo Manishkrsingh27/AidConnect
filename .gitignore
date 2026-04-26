@@ -1,14 +1,7 @@
-node_modules/
-dist/
-.env
-.DS_Store
-.mongodb/
-.mongodb-data/
-.mongodb.log
+node_modules
 
-client/node_modules/
-client/dist/
-client/.env
+# Local environment files
+*.env
 
-server/node_modules/
-server/.env
+# Vite build output
+client/dist
