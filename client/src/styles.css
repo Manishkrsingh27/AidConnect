@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #101827;
+  background: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hero-art-shadow {
+  filter: drop-shadow(0 24px 34px rgba(22, 105, 232, 0.14));
+}
+
+.site-gradient {
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(59, 130, 246, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.12), transparent 36%),
+    radial-gradient(circle at 40% 90%, rgba(14, 165, 233, 0.08), transparent 34%);
+  background-repeat: no-repeat;
+}
+
+.glass-card {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.82);
+}
+
+.section-animate {
+  animation: sectionFadeIn 0.8s ease both;
+}
+
+.card-animate {
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card-animate:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px rgba(15, 23, 42, 0.12);
+}
+
+.map-animate-wrapper {
+  position: relative;
+  animation: sectionFadeIn 1s ease both;
+}
+
+.map-animate-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+  animation: mapPulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mapPulseGlow {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.1), 0 0 0 rgba(37, 99, 235, 0.1);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.22), 0 0 34px rgba(37, 99, 235, 0.16);
+  }
+}

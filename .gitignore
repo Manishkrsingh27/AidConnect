@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.DS_Store
+.mongodb/
+.mongodb-data/
+.mongodb.log
+
+client/node_modules/
+client/dist/
+client/.env
+
+server/node_modules/
+server/.env
